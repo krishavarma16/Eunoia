@@ -1,14 +1,110 @@
-<form action="/download-sec" method="POST">
-    <input type="hidden" name="summary_text" value="{{ summary_text }}">
-    <button style="margin-top: 20px; padding: 10px 20px; border-radius: 10px;">
-        Download SEC File
-    </button>
-</form>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wellness Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
 
-<br>
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
 
-<a href="/upload-sec">
-    <button style="padding: 10px 20px; border-radius: 10px;">
-        Upload & View SEC File
-    </button>
-</a>
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            background: #eef3ff;
+            padding: 18px;
+            border-left: 5px solid #4a6cf7;
+            border-radius: 6px;
+            white-space: pre-line;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            background: #4a6cf7;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .btn:hover {
+            background: #3d57d4;
+        }
+
+        .upload-box {
+            background: #fff7e6;
+            padding: 18px;
+            border-left: 5px solid #ffa500;
+            border-radius: 6px;
+        }
+
+        input[type="file"] {
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 10px 15px;
+            background: #ffa500;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #e59400;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Your Wellness Summary</h2>
+
+        <!-- Actual summary text -->
+        <div class="box">
+            {{ summary }}
+        </div>
+
+        <!-- DOWNLOAD .SEC ENCRYPTED FILE -->
+        <a class="btn" href="/download-sec">Download Encrypted (.sec)</a>
+
+        <!-- UPLOAD .SEC TO DECODE -->
+        <div class="upload-box">
+            <h3>Upload .sec file to view decoded summary</h3>
+
+            <form action="/decode-sec" method="POST" enctype="multipart/form-data">
+                <input type="file" name="sec_file" accept=".sec" required>
+                <br>
+                <button type="submit">Decode & View</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
