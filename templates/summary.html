@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Summary</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 25px;
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .label {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .value {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            flex: 1;
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .advice-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 18px;
+        }
+
+        .advice-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .advice-text {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Your Wellness Summary</h1>
+
+    <!-- Wellness Score -->
+    <div class="score-box">
+        <div class="label">Your Wellness Score</div>
+        <div class="value">{{ wellness_score }}</div>
+    </div>
+
+    <div class="row">
+        <!-- Strongest -->
+        <div class="card">
+            <div class="label">Strongest Domain</div>
+            <div class="value">{{ strongest }}</div>
+        </div>
+
+        <!-- Weakest -->
+        <div class="card">
+            <div class="label">Weakest Domain</div>
+            <div class="value">{{ weakest }}</div>
+        </div>
+    </div>
+
+    <!-- Advice Box -->
+    <div class="advice-box">
+        <div class="advice-title">Personalised Advice</div>
+
+        <div class="advice-text">
+            {% if weakest == "sleep" %}
+                Your sleep levels are low. Try to maintain a consistent bedtime routine, reduce screen time before bed,
+                and aim for at least 7–8 hours of quality sleep.
+            
+            {% elif weakest == "mood" %}
+                Your mood levels seem unstable. Try journaling, talking to a friend, or taking short breaks to manage stress.
+
+            {% elif weakest == "study" %}
+                Your study hours are low. Try following a simple timetable and studying in focused 25-minute sessions.
+
+            {% elif weakest == "water" %}
+                Water intake is insufficient. Keep a bottle near you and try drinking a glass every hour.
+
+            {% elif weakest == "stress" %}
+                Stress seems high. Practice breathing exercises, take small breaks, and try grounding techniques.
+
+            {% else %}
+                Everything looks balanced! Keep maintaining your habits.
+            {% endif %}
+
+            <br><br>
+
+            {% if wellness_score %}
+                {% if wellness_score|int >= 80 %}
+                    You are doing exceptionally well! Keep it up and continue maintaining this balance.
+                {% elif wellness_score|int >= 50 %}
+                    Your wellness is decent, but you can improve further with small consistent changes.
+                {% else %}
+                    Your wellness score is low — start with small improvements in your weakest area.
+                {% endif %}
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
+
+</body>
+</html>
