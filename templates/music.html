@@ -38,7 +38,6 @@
     </style>
 </head>
 <body>
-
 <h1>Daily Music Recommendations</h1>
 
 <form method="post">
@@ -46,20 +45,19 @@
     <select name="mood" id="mood">
         <option value="happy">Joy</option>
         <option value="sad">Moody</option>
-        <option value="Bored">Bored</option>
-        <option value="Study">Productive </option>
-        <option value="Sleep">Calming</option>
+        <option value="bored">Bored</option>
+        <option value="study">Productive</option>
+        <option value="sleep">Calming</option>
     </select>
     <button type="submit">Get Recommendations</button>
 </form>
 
 {% if music_recommendations %}
-    <h2>Top Songs for Mood: {{ mood|capitalize }}</h2>
-    {% for song in music_recommendations %}
+    <h2>Playlist for Mood: {{ mood|capitalize }}</h2>
+    {% for playlist in music_recommendations %}
         <div class="music-card">
-            <div><strong>{{ song.title }}</strong></div>
-            <div>{{ song.artist }}</div>
-            <a href="{{ song.spotify_link }}" target="_blank" class="play-btn">Play on Spotify</a>
+            <div><strong>{{ playlist.name }}</strong></div>
+            <a href="{{ playlist.spotify_link }}" target="_blank" class="play-btn">Listen on Spotify</a>
         </div>
     {% endfor %}
 {% endif %}

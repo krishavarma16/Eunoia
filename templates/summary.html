@@ -82,6 +82,29 @@
             font-size: 1.1rem;
             line-height: 1.5;
         }
+
+        /* GENERAL BADGE CARD */
+        .badge-card {
+            text-align: center;
+            margin: 25px auto;
+            padding: 20px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 18px;
+            width: 70%;
+        }
+        .badge-img {
+            width: 90px;
+            margin-bottom: 10px;
+        }
+        .badge-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .badge-desc {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
     </style>
 </head>
 <body>
@@ -97,35 +120,11 @@
     </div>
 
     <!-- General Badge -->
-<div class="badge-card">
-    <img src="{{ general_badge_image }}" class="badge-img">
-    <div class="badge-title">{{ general_badge_name }}</div>
-    <div class="badge-desc">{{ general_badge_desc }}</div>
-</div>
-
-<style>
-    .badge-card {
-        text-align: center;
-        margin: 25px auto;
-        padding: 20px;
-        background: rgba(255,255,255,0.25);
-        border-radius: 18px;
-        width: 70%;
-    }
-    .badge-img {
-        width: 90px;
-        margin-bottom: 10px;
-    }
-    .badge-title {
-        font-size: 1.3rem;
-        font-weight: 600;
-        margin-bottom: 5px;
-    }
-    .badge-desc {
-        opacity: 0.9;
-        font-size: 1rem;
-    }
-</style>
+    <div class="badge-card">
+        <img src="{{ general_badge_image }}" class="badge-img">
+        <div class="badge-title">{{ general_badge_name }}</div>
+        <div class="badge-desc">{{ general_badge_desc }}</div>
+    </div>
 
     <div class="row">
         <!-- Strongest -->
@@ -146,21 +145,21 @@
         <div class="advice-title">Personalised Advice</div>
 
         <div class="advice-text">
+
             {% if weakest == "sleep" %}
-                Your sleep levels are low. Try to maintain a consistent bedtime routine, reduce screen time before bed,
-                and aim for at least 7–8 hours of quality sleep.
-            
+                Your sleep levels are low. Try going to bed earlier and avoid screens before sleeping.
+
             {% elif weakest == "mood" %}
-                Your mood levels seem unstable. Try journaling, talking to a friend, or taking short breaks to manage stress.
+                Your mood needs attention. Try grounding activities like journaling or a short walk.
 
             {% elif weakest == "study" %}
-                Your study hours are low. Try following a simple timetable and studying in focused 25-minute sessions.
+                Study time is low. Try using a 25-minute Pomodoro session to get started.
 
             {% elif weakest == "water" %}
-                Water intake is insufficient. Keep a bottle near you and try drinking a glass every hour.
+                You need more water today. Keep a bottle nearby and drink a glass every hour.
 
             {% elif weakest == "stress" %}
-                Stress seems high. Practice breathing exercises, take small breaks, and try grounding techniques.
+                Stress is high. Just breathe deeply and slow down for a moment.
 
             {% else %}
                 Everything looks balanced! Keep maintaining your habits.
@@ -170,70 +169,17 @@
 
             {% if wellness_score %}
                 {% if wellness_score|int >= 80 %}
-                    You are doing exceptionally well! Keep it up and continue maintaining this balance.
+                    You're doing exceptionally well! Keep up the balance.
                 {% elif wellness_score|int >= 50 %}
-                    Your wellness is decent, but you can improve further with small consistent changes.
+                    You're doing decent — a few improvements will boost your wellness further.
                 {% else %}
-                    Your wellness score is low — start with small improvements in your weakest area.
+                    Your score is low — start improving the weakest area first.
                 {% endif %}
             {% endif %}
-            <!-- Specific Metric Badges -->
-<div class="specific-badges-box">
-    <h2 class="specific-title">Badges Earned Today</h2>
-
-    <div class="badge-grid">
-        {% for badge in specific_badges %}
-        <div class="spec-card">
-            <img src="{{ badge.image }}" class="spec-badge-img">
-            <div class="spec-name">{{ badge.name }}</div>
-        </div>
-        {% endfor %}
-    </div>
-</div>
-
-<style>
-    .specific-badges-box {
-        margin-top: 30px;
-        padding: 20px;
-        background: rgba(255,255,255,0.18);
-        border-radius: 18px;
-    }
-    .specific-title {
-        text-align: center;
-        font-size: 1.6rem;
-        margin-bottom: 15px;
-    }
-    .badge-grid {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-    .spec-card {
-        background: rgba(255,255,255,0.23);
-        padding: 15px;
-        border-radius: 15px;
-        text-align: center;
-        width: 140px;
-    }
-    .spec-badge-img {
-        width: 60px;
-        margin-bottom: 8px;
-    }
-    .spec-name {
-        font-size: 1rem;
-        font-weight: 600;
-    }
-</style>
 
         </div>
-
     </div>
 </div>
-
-</body>
-</html>
-
 
 </body>
 </html>
