@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Decoded Summary</title>
+    <style>
+        body {
+            background: #222;
+            color: #fff;
+            font-family: Poppins, sans-serif;
+            padding: 30px;
+        }
+        .box {
+            background: #333;
+            padding: 20px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Upload & View SEC File</h2>
+
+<form action="/upload-sec" method="POST" enctype="multipart/form-data">
+    <input type="file" name="secfile" accept=".sec" required>
+    <button type="submit">Decode</button>
+</form>
+
+{% if decoded_text %}
+    <h3>Decoded Summary Report</h3>
+    <div class="box">
+        <pre>{{ decoded_text }}</pre>
+    </div>
+{% endif %}
+
+</body>
+</html>
