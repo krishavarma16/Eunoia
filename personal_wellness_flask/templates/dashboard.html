@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width: 500px; background-color: #FBEAEB;">
+    <h2 class="text-center mb-4" style="color:#6B4F91;">🌸 Personal Wellness Tracker 🌸</h2>
+    <form method="post">
+        {% for field in fields %}
+        <div class="mb-3">
+            <label class="form-label" style="color:#6B4F91;">{{ field }}</label>
+            <input type="text" class="form-control" name="{{ field }}">
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-info btn-custom w-100 mb-2" style="background-color: #A1CCD1;">💾 Save Day</button>
+    </form>
+    <div class="d-grid gap-2">
+        <a href="{{ url_for('spin_wheel') }}" class="btn btn-success btn-custom" style="background-color: #C6E5B1;">🎡 Spin Motivation Wheel</a>
+        <a href="{{ url_for('riddle') }}" class="btn btn-warning btn-custom" style="background-color: #FFD79A;">🧩 Get Riddle</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-custom">🚪 Logout</a>
+    </div>
+    
+</div>
+{% endblock %}

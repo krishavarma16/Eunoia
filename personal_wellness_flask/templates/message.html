@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mx-auto text-center" style="max-width: 500px; background-color: #FFF3E0;">
+    <h3>{{ message }}</h3>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary mt-3 btn-custom">⬅ Back to Dashboard</a>
+</div>
+{% endblock %}
