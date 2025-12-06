@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:500px;">
+    <h2 class="text-center mb-3">🎵 Music Recommendations</h2>
+
+    <form method="post">
+        <select class="form-control mb-3" name="mood">
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="study">Study Mode</option>
+        </select>
+        <button class="btn btn-primary w-100">Get Playlist</button>
+    </form>
+
+    {% if music_recommendations %}
+    <hr>
+    {% for playlist in music_recommendations %}
+        <h4>{{ playlist.name }}</h4>
+        <a href="{{ playlist.spotify_link }}" class="btn btn-success">Listen 🎧</a>
+    {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

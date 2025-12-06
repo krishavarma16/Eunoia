@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wellness Summary</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        .summary-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 25px;
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            text-align: center;
+            padding: 18px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 15px;
+            margin: 18px 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* Badge Box */
+        .badge-box {
+            text-align: center;
+            background: rgba(255,255,255,0.3);
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 20px;
+        }
+
+        .badge-img {
+            width: 110px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0px 0px 6px rgba(255,255,255,0.6));
+        }
+
+        .badge-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .badge-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .advice-box {
+            margin-top: 25px;
+            padding: 20px;
+            line-height: 1.5;
+            background: rgba(255,255,255,0.22);
+            border-radius: 18px;
+            font-size: 1rem;
+        }
+
+        .summary-text {
+            white-space: pre-wrap;
+            margin-top: 20px;
+            font-family: monospace;
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .button-area {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button, a {
+            text-decoration: none;
+            padding: 12px 20px;
+            background: #3b8dff;
+            color: white;
+            border-radius: 10px;
+            border: none;
+            margin: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover, a:hover {
+            background: #1f6be9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="summary-container">
+        
+        <h1>Your Wellness Summary</h1>
+
+        <!-- Wellness Score -->
+        <div class="box">
+            Wellness Score: {{ wellness_score }}/100
+        </div>
+
+        <!-- Strongest and Weakest -->
+        <div class="box">Strongest Area: {{ strongest }}</div>
+        <div class="box">Weakest Area: {{ weakest }}</div>
+
+        <!-- Badge Section -->
+        <div class="badge-box">
+            <img src="{{ url_for('static', filename='images/' ~ general_badge_image) }}" class="badge-img">
+            <div class="badge-title">{{ general_badge_name }}</div>
+            <div class="badge-desc">{{ general_badge_desc }}</div>
+        </div>
+
+        <!-- Advice -->
+        <div class="advice-box">
+            {% if weakest == "sleep" %}
+                Your sleep needs improvement — try reducing screen time before bed.
+            {% elif weakest == "water" %}
+                Drink more water — your body needs hydration today!
+            {% elif weakest == "mood" %}
+                Try something relaxing — walk, music, or journaling.
+            {% elif weakest == "study" %}
+                Start with a 20-minute focus session to build momentum.
+            {% else %}
+                Everything looks balanced — keep maintaining it! 💪
+            {% endif %}
+        </div>
+
+        <!-- Text Summary -->
+        {% if summary_text %}
+        <div class="summary-text">
+            <pre>{{ summary_text }}</pre>
+        </div>
+        {% endif %}
+
+        <!-- Buttons -->
+        <div class="button-area">
+            <a href="{{ url_for('dashboard') }}">🏠 Back to Dashboard</a>
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
