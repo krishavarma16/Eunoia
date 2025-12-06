@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center mt-4">
+    <h2 class="mb-3">{{ title }}</h2>
+    <pre style="font-size:18px; white-space:pre-wrap; text-align:center;">
+{{ message | safe }}
+    </pre>
+</div>
+{% endblock %}

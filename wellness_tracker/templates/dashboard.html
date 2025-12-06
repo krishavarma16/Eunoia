@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width: 500px; background-color: #FBEAEB;">
+
+    <h2 class="text-center" style="color:#6B4F91;">🌸 Personal Wellness Tracker 🌸</h2>
+    <h4 class="text-center mb-4">📅 Day {{ day }}/7</h4>
+
+    <form method="post">
+        {% for field in fields %}
+        <div class="mb-3">
+            <label class="form-label" style="color:#6B4F91;">{{ field }}</label>
+            <input type="text" class="form-control" name="{{ field }}">
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn w-100 mb-2" style="background-color:#A1CCD1;">
+            💾 Save Day
+        </button>
+    </form>
+</div>
+{% endblock %}
