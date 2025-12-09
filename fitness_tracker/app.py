@@ -197,40 +197,58 @@ def music():
 
 
 # =====================================================
-# GRAPH
+# GRAPH (REPLACED WITH YOUR PREVIOUS BEAUTIFUL ONE)
 # =====================================================
 
 def generate_graph(data):
-    import numpy as np
+    """
+    data = {
+        "Water": [...],
+        "Sleep": [...],
+        "Study": [...],
+        "Screen": [...],
+        "Mood": [...]
+    }
+    """
 
-    days = np.arange(1, 8)  # X Values (1-7)
+    days = [1, 2, 3, 4, 5, 6, 7]
+    bar_width = 0.2
+    x = [d * 1.3 for d in days]
 
-    bar_width = 0.25  # spacing between bars
+    r1 = [i - 2*bar_width for i in x]
+    r2 = [i - bar_width for i in x]
+    r3 = x
+    r4 = [i + bar_width for i in x]
+    r5 = [i + 2*bar_width for i in x]
 
-    plt.figure(figsize=(10, 5))
+    plt.figure(figsize=(12, 6), facecolor="#FFFAFD")
 
-    # Bar positions
-    sleep_pos = days - bar_width
-    study_pos = days
-    screen_pos = days + bar_width
+    water_c = "#A7C7E7"
+    sleep_c = "#D7BDE2"
+    study_c = "#B2F7EF"
+    screen_c = "#FFDAC1"
+    mood_c = "#FFD1DC"
 
-    # Create bars
-    plt.bar(sleep_pos, data["Sleep"], width=bar_width, label='Sleep (hrs)')
-    plt.bar(study_pos, data["Study"], width=bar_width, label='Study (hrs)')
-    plt.bar(screen_pos, data["Screen"], width=bar_width, label='Screen Time (hrs)')
+    plt.bar(r1, data["Water"], width=bar_width, color=water_c, label="Water (L)")
+    plt.bar(r2, data["Sleep"], width=bar_width, color=sleep_c, label="Sleep (hrs)")
+    plt.bar(r3, data["Study"], width=bar_width, color=study_c, label="Study (hrs)")
+    plt.bar(r4, data["Screen"], width=bar_width, color=screen_c, label="Screen Time (hrs)")
+    plt.bar(r5, data["Mood"], width=bar_width, color=mood_c, label="Mood Score")
 
-    # Labels and Formatting
-    plt.xticks(days, [f"Day {d}" for d in days])
-    plt.ylabel("Hours")
-    plt.title("Weekly Wellness Bar Chart")
+    plt.xticks(x, [f"Day {d}" for d in days])
+    plt.title("Weekly Wellness Trends")
+    plt.xlabel("Days")
+    plt.ylabel("Values")
+
+
+    plt.grid(axis='y', linestyle='--', alpha=0.3)
     plt.legend()
+    plt.tight_layout()
 
-    # Save
     if not os.path.exists("static"):
         os.makedirs("static")
     plt.savefig("static/graph.png")
     plt.close()
-
 
 
 @app.route("/graph")
@@ -240,6 +258,7 @@ def graph_page():
 
     return render_template("graph.html", graph_url="/static/graph.png",
                            message="✨ Your weekly progress ✨")
+
 
 
 # =====================================================
@@ -254,19 +273,16 @@ def summary():
 
     data = session["week_data"]
 
-    # Calculate weekly averages
     avg_sleep = sum(data["Sleep"]) / 7
     avg_water = sum(data["Water"]) / 7
     avg_study = sum(data["Study"]) / 7
     avg_screen = sum(data["Screen"]) / 7
     avg_mood = sum(data["Mood"]) / 7
 
-    # Calculate score (max 100)
     wellness_score = int((avg_mood * 15) + (avg_sleep * 5) + (avg_water * 5))
     if wellness_score > 100:
         wellness_score = 100
 
-    # Build metrics for badge engine
     metrics = {
         "sleep": avg_sleep,
         "study": avg_study,
@@ -278,7 +294,6 @@ def summary():
     report = SummaryReport(metrics)
     badge_data = report.get_general_badge()
 
-    # Create summary text
     summary_text = f"""
 WELLNESS REPORT 🌿
 

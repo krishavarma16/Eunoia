@@ -62,4 +62,3 @@ class SummaryReport:
             "strongest": strongest,
             "weakest": weakest
         }
-

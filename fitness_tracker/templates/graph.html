@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #FFF5FA;
+        font-family: Arial, sans-serif;
+    }
+    .graph-container {
+        background: white;
+        padding: 20px;
+        width: 80%;
+        margin: auto;
+        margin-top: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 12px #ffc7dd;
+        text-align: center;
+    }
+    .message-box {
+        margin-top: 25px;
+        background: #ffe6f1;
+        padding: 15px;
+        border-radius: 15px;
+        width: 70%;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 10px #ffd4e7;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 500;
+        color: #d63384;
+    }
+</style>
+
+<h2 class="text-center mt-3 mb-4">✨ Weekly Wellness Summary ✨</h2>
+
+<div class="graph-container">
+    <img src="{{ graph_url }}" alt="Weekly Graph" width="100%">
+</div>
+
+<div class="message-box">
+    {{ message }}
+</div>
+
+{% endblock %}
