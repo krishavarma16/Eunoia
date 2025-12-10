@@ -24,7 +24,8 @@ Technologies used-
 1) Flask - main web framework
 2) Hashlib- Hashing of password
 3) Matplotlib- Graph generation
-4) OS,Random,Time- file creation and security utilities
+4) Base64 - Encoding of summary_report
+5) OS,Random,Time- file creation and security utilities
 
 
 
