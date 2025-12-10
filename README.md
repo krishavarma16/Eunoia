@@ -16,8 +16,9 @@ Extra activities-
 Features-
 1) User Authentication - Passwords are never stored in plain text, they are protected using      the hashlib hashing algorithm
 2) Session logout after 90 seconds of inactivity 
-3) Report generation- Includes graph along with text summary 
-4) Flash messages update the user with real-time status (login success, errors, etc.)
+3) Report generation- Includes graph along with text summary
+4) Summary Report's data is protected using Base64 encoding (stored as a .sec file)
+5) Flash messages update the user with real-time status (login success, errors, etc.)
 
 Technologies used-
 1) Flask - main web framework
